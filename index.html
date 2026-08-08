@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>8月16日水上乐园 (有车版)</title>
+<style>
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 30%, #3b82f6 70%, #6366f1 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: max(12px, env(safe-area-inset-top))
+             max(12px, env(safe-area-inset-right))
+             max(12px, env(safe-area-inset-bottom))
+             max(12px, env(safe-area-inset-left));
+    /* 防止 iOS 橡皮筋效果导致背景露出 */
+    background-attachment: fixed;
+  }
+
+  /* 波浪背景装饰 */
+  body::before {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200'%3E%3Cpath fill='%23ffffff15' d='M0,100 C240,150 480,50 720,100 C960,150 1200,50 1440,100 L1440,200 L0,200 Z'%3E%3C/path%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 720px 200px;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 150px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150'%3E%3Cpath fill='%23ffffff0a' d='M0,75 C360,25 720,125 1080,75 C1260,50 1380,100 1440,75 L1440,150 L0,150 Z'%3E%3C/path%3E%3C/svg%3E") repeat-x bottom;
+    background-size: 720px 150px;
+    pointer-events: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 24px;
+    padding: 28px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.3);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .icon {
+    font-size: 48px;
+    margin-bottom: 6px;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .header h1 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+
+  .header .date-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* 身份选择 */
+  .identity-picker {
+    margin-bottom: 20px;
+  }
+
+  .identity-picker select {
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 16px; /* iOS 不会缩放 ≥16px 的输入框 */
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #1e293b;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    transition: border-color 0.2s;
+    min-height: 50px; /* 满足 44px 最小触摸目标 */
+  }
+
+  .identity-picker select:focus {
+    outline: none;
+    border-color: #0ea5e9;
+  }
+
+  .identity-picker select:valid {
+    border-color: #0ea5e9;
+    background: #f0f9ff;
+  }
+
+  /* 按钮 */
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 16px 16px;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 1px;
+    min-height: 54px; /* 满足 44px 最小触摸目标并有富余 */
+    touch-action: manipulation; /* 禁止双击缩放 */
+    user-select: none;
+    -webkit-user-select: none;
+    /* 点击时的高亮用 active 状态替代 hover */
+  }
+
+  /* 移动端不展示 hover 悬浮效果，改用 active */
+  .btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn-go {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(34,197,94,0.35);
+  }
+
+  .btn-go.selected {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.3), 0 4px 14px rgba(34,197,94,0.4);
+  }
+
+  .btn-no {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    color: #64748b;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+
+  .btn-no.selected {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(100,116,139,0.3), 0 4px 14px rgba(0,0,0,0.12);
+  }
+
+  /* 桌面端保留 hover */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-go:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(34,197,94,0.45);
+    }
+    .btn-no:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+  }
+
+  /* 已选择提示 */
+  .my-choice {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    display: none;
+  }
+
+  .my-choice.show {
+    display: block;
+  }
+
+  .my-choice.going {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+  }
+
+  .my-choice.not-going {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+
+  .my-choice .switch-link {
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-left: 6px;
+    opacity: 0.7;
+    /* 增大点击区域 */
+    padding: 4px 2px;
+  }
+
+  .my-choice .switch-link:active { opacity: 1; }
+
+  /* 参加名单 */
+  .attendees {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 18px 16px;
+  }
+
+  .attendees .section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .attendee-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .attendee-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff;
+    border: 1.5px solid #bbf7d0;
+    color: #16a34a;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    animation: popIn 0.3s ease-out;
+  }
+
+  .attendee-tag.is-me {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
+  }
+
+  .attendee-tag .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .attendee-count {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .attendee-count strong {
+    color: #16a34a;
+  }
+
+  /* 未选择的提示 */
+  .placeholder-text {
+    color: #94a3b8;
+    font-size: 14px;
+    text-align: center;
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  /* ========== 小屏适配（宽度 ≤ 360px，如 iPhone SE） ========== */
+  @media (max-width: 360px) {
+    .container {
+      padding: 22px 14px;
+      border-radius: 20px;
+    }
+
+    .header {
+      margin-bottom: 18px;
+    }
+
+    .icon {
+      font-size: 40px;
+    }
+
+    .header h1 {
+      font-size: 19px;
+    }
+
+    .actions {
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      padding: 14px 10px;
+      font-size: 15px;
+      border-radius: 12px;
+      min-height: 48px;
+    }
+
+    .identity-picker select {
+      padding: 13px 14px;
+      min-height: 46px;
+    }
+
+    .attendees {
+      padding: 14px 12px;
+    }
+
+    .attendee-tag {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+  }
+
+  /* ========== 大屏适配（宽度 ≥ 768px） ========== */
+  @media (min-width: 768px) {
+    body {
+      padding: 40px;
+    }
+
+    .container {
+      padding: 40px 36px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="icon">🏄‍♂️</div>
+    <h1>水上乐园（有车版）</h1>
+    <span class="date-tag">📅 8月16日（周六）</span>
+  </div>
+
+  <!-- who are you -->
+  <div class="identity-picker">
+    <div class="section-title">👤 你是谁</div>
+    <select id="identitySelect">
+      <option value="">-- who are you--</option>
+      <option value="曾进来">曾进来</option>
+      <option value="罗家人">罗家人</option>
+      <option value="机圣洁">机圣洁</option>
+      <option value="朱少林">朱少林</option>
+      <option value="网智慧">网智慧</option>
+      <option value="徐纸墙">徐纸墙</option>
+    </select>
+  </div>
+
+  <!-- 去 / 不去 按钮 -->
+  <div class="actions">
+    <button class="btn btn-go" id="btnGo" disabled>✅ 我要去！</button>
+    <button class="btn btn-no" id="btnNo" disabled>🙅 去不了</button>
+  </div>
+
+  <!-- 当前用户选择 -->
+  <div class="my-choice" id="myChoice"></div>
+
+  <!-- 参加名单 -->
+  <div class="attendees" id="attendeesSection">
+    <div class="section-title">🎉 确定参加的人</div>
+    <div class="attendee-list" id="attendeeList">
+      <div class="placeholder-text">👆 哈哈哈哈哈</div>
+    </div>
+    <div class="attendee-count" id="attendeeCount" style="display:none;">
+      已有 <strong id="countNumber">0</strong> 人确定参加
+    </div>
+  </div>
+
+  <div class="footer">🚗 集合地点(暂定富强站)</div>
+</div>
+
+<script>
+(function() {
+  const ALL_NAMES = ['曾进来', '罗家人', '机圣洁', '朱少林', '网智睿', '徐纸强'];
+
+  // 随机生成 2-3 个其他"已参加"的人（假数据）
+  const shuffled = ALL_NAMES.slice().sort(function() { return Math.random() - 0.5; });
+  const fakeGoingCount = 3 + Math.floor(Math.random() * 2); // 2~3个
+  const fakeGoing = new Set(shuffled.slice(0, fakeGoingCount));
+
+  const select = document.getElementById('identitySelect');
+  const btnGo = document.getElementById('btnGo');
+  const btnNo = document.getElementById('btnNo');
+  const myChoice = document.getElementById('myChoice');
+  const attendeeList = document.getElementById('attendeeList');
+  const attendeeCount = document.getElementById('attendeeCount');
+  const countNumber = document.getElementById('countNumber');
+
+  let currentUser = null;        // 当前选中的名字
+  let currentDecision = null;    // 'go' | 'no' | null
+
+  // 身份选择变化
+  select.addEventListener('change', function() {
+    currentUser = this.value || null;
+    currentDecision = null; // 切换身份后重置决定
+
+    btnGo.disabled = !currentUser;
+    btnNo.disabled = !currentUser;
+    btnGo.classList.remove('selected');
+    btnNo.classList.remove('selected');
+    myChoice.classList.remove('show', 'going', 'not-going');
+    myChoice.textContent = '';
+
+    renderAttendees();
+  });
+
+  // 点击"去"
+  btnGo.addEventListener('click', function() {
+    if (!currentUser) return;
+    currentDecision = 'go';
+    btnGo.classList.add('selected');
+    btnNo.classList.remove('selected');
+    myChoice.className = 'my-choice show going';
+    myChoice.innerHTML = '✅ 你已选择 <strong>参加</strong>！<span class="switch-link" id="switchLink">（点此修改）</span>';
+    document.getElementById('switchLink').addEventListener('click', resetDecision);
+    renderAttendees();
+  });
+
+  // 点击"不去"
+  btnNo.addEventListener('click', function() {
+    if (!currentUser) return;
+    currentDecision = 'no';
+    btnNo.classList.add('selected');
+    btnGo.classList.remove('selected');
+    myChoice.className = 'my-choice show not-going';
+    myChoice.innerHTML = '😔 你已选择 <strong>不参加</strong><span class="switch-link" id="switchLink">（点此修改）</span>';
+    document.getElementById('switchLink').addEventListener('click', resetDecision);
+    renderAttendees();
+  });
+
+  function resetDecision() {
+    currentDecision = null;
+    btnGo.classList.remove('selected');
+    btnNo.classList.remove('selected');
+    myChoice.classList.remove('show', 'going', 'not-going');
+    myChoice.textContent = '';
+    renderAttendees();
+  }
+
+  function renderAttendees() {
+    // 未选择身份：不显示名单
+    if (!currentUser) {
+      attendeeList.innerHTML = '<div class="placeholder-text">👆 你是谁</div>';
+      attendeeCount.style.display = 'none';
+      return;
+    }
+
+    // 从假名单中排除当前用户
+    var goingSet = new Set(fakeGoing);
+    goingSet.delete(currentUser);
+
+    // 当前用户选择"去"后才加入名单
+    if (currentDecision === 'go') {
+      goingSet.add(currentUser);
+    }
+
+    var goingList = Array.from(goingSet);
+
+    if (goingList.length === 0) {
+      attendeeList.innerHTML = '<div class="placeholder-text">还没有人确定参加，快来当第一个吧！</div>';
+      attendeeCount.style.display = 'none';
+    } else {
+      attendeeList.innerHTML = goingList.map(function(name) {
+        var isMe = (name === currentUser && currentDecision === 'go');
+        return '<span class="attendee-tag' + (isMe ? ' is-me' : '') + '">' +
+          '<span class="dot"></span>' + name + (isMe ? '（你）' : '') +
+        '</span>';
+      }).join('');
+      attendeeCount.style.display = 'block';
+      countNumber.textContent = goingList.length;
+    }
+  }
+
+  // 初始渲染
+  renderAttendees();
+})();
+</script>
+</body>
+</html>
